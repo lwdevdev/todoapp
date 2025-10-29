@@ -5,8 +5,20 @@ var itemsLeft = document.querySelector('#todo-itemsLeft');
 var allLink = document.querySelector('#link_all');
 var activeLink = document.querySelector('#link_active');
 var completedLink = document.querySelector('#link_completed');
+// --delete this-- var todos = JSON.parse(sessionStorage.getItem('data')) || [];
+var todos = [];
 
-var todos = JSON.parse(sessionStorage.getItem('data')) || [];
+init();
+
+async function init() {
+  try {
+    const response = await axios.get('/api/todos');
+    todos = response.data;
+    render(window.location.hash)
+  } catch (error) {
+    console.error(error);
+  }
+};
 
 // dom things
 //

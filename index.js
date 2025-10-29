@@ -2,6 +2,7 @@ const express = require('express');
 const nunjucks = require('nunjucks');
 const path = require('path');
 const loginRouter = require('./controllers/login');
+const todosRouter = require('./controllers/todos');
 const passport = require('passport');
 const session = require('express-session');
 const SQLiteStore = require('connect-sqlite3')(session);
@@ -42,6 +43,7 @@ app.get('/', async (req, res) => {
   }
 });
 app.use('/', loginRouter);
+app.use('/api/todos', todosRouter);
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)

@@ -8,17 +8,6 @@
 <input type="text" id="todo-input" placeholder="What needs to be done?">
 
 <div id="todo-list">
-    <div class="todo">
-        <input type="checkbox">
-        <label class="todo-label">Go to grocery store</label>
-        <span class="todo-delete"></span>
-    </div>
-
-    <div class="todo">
-        <input type="checkbox">
-        <label class="todo-label completed">Find children</label>
-        <span class="todo-delete"></span>
-    </div>
 </div>
 
 <footer>
@@ -35,17 +24,4 @@
   <button type="submit">Logout</button>
 </form>
 
-  <!--
-  <form method="post" action="/logout">
-    <button type="submit">Logout</button>
-  </form>
-
-  <h1>Welcome <span class="header-user">&lt;{{ user.username }}&gt;</span></h1>
-  <p>Todos:</p>
-  <ul>
-  {% for todo in user.Todos %}
-    <li>{{ todo.text }}</li>
-  {% endfor %}
-  </ul>
--->
 {% endblock %}
