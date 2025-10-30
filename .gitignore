@@ -1,4 +1,5 @@
 node_modules
-dist/
+dist
+var
 .env
 .DS_Store
