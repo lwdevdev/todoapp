@@ -14,7 +14,6 @@ Todo.belongsTo(User);
 
   const salt = crypto.randomBytes(16);
 
-
   const jane = await User.create({ 
     username: 'jane', 
     hashed_password: crypto.pbkdf2Sync('pw', salt, 310000, 32, 'sha256'),

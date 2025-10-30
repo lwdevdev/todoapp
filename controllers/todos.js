@@ -3,9 +3,44 @@ const Todo = require('../models/todo');
 const User = require('../models/user');
 
 todosRouter.get('/', async (req, res) => {
-	const todos = await User.findByPk(req.user.id, { include: Todo });
+  if (!req.user) return res.status(400).json({ error: 'Invalid request' });
 	
-	res.json(todos.dataValues.Todos);
+	try {
+		const todos = await User.findByPk(req.user.id, { include: Todo });
+		res.json(todos.dataValues.Todos);
+	} catch (e) {
+		console.error(e);
+		res.status(500).end();
+	}
+});
+
+todosRouter.post('/', async (req, res) => {
+  if (!req.user) return res.status(400).json({ error: 'Invalid request' });
+
+  const todo = {
+    text: req.body.text,
+    UserId: req.user.id
+  };
+  
+  try {
+  	await Todo.create(todo);
+  	res.status(201).end();
+  } catch(e) {
+  	console.error(e);
+  	res.status(500).end();
+  }
+});
+
+todosRouter.delete('/:id', async (req, res) => {
+  if (!req.user) return res.status(400).json({ error: 'Invalid request' });
+ 
+  try {
+		await Todo.destroy({ where: { id: req.params.id } });
+  	res.status(201).end();
+  } catch(e) {
+  	console.error(e);
+  	res.status(500).end();
+  }
 });
 
 module.exports = todosRouter;
