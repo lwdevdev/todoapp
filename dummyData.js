@@ -6,9 +6,7 @@ const crypto = require('crypto');
 User.hasMany(Todo);
 Todo.belongsTo(User);
 
-// creating dummy data
-
-(async () => {
+const dummyData = async () => {
 
   await db.sync({ force: true });
 
@@ -35,4 +33,6 @@ Todo.belongsTo(User);
     Todo.create({ text: 'MIke Another thing', UserId: mike.id })
   ]);
 
-})();
+};
+
+module.exports = dummyData;

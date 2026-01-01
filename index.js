@@ -9,9 +9,12 @@ const SQLiteStore = require('connect-sqlite3')(session);
 const db = require('./db');
 const User = require('./models/user');
 const Todo = require('./models/todo');
+const dummyData = require('./dummyData');
 
 const app = express();
 const port = 3000;
+
+dummyData();
 
 nunjucks.configure('views', { autoescape: true, express: app });
 app.set('view engine', 'html');
@@ -19,8 +22,6 @@ app.set('view engine', 'html');
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static('public'));
-
-require('./dummyData');
 
 app.use(session({
   secret: 'keyboard cat',
