@@ -11,7 +11,7 @@ var todos = await getTodos() || [];
 //
 todoInput.addEventListener('keypress', createTodo); 
 todoList.addEventListener('click', destroyTodo);
-clearCompleted.addEventListener('click', clearTodos);
+clearCompleted.addEventListener('click', clearCompletedTodos);
 todoList.addEventListener('click', toggleComplete);
 
 window.addEventListener('hashchange', () => render(window.location.hash));
@@ -124,14 +124,13 @@ async function destroyTodo() {
     }
 }
 
-function clearTodos() {
-  /*
-    todos = todos.filter(function(todo) {
-        return !todo.completed;
-    });
-    render(window.location.hash);
-    save();
-    */
+async function clearCompletedTodos() {
+    try {
+        const response = await axios.delete('api/todos');
+        render(window.location.hash);
+    } catch (error) {
+        console.error(error);
+    }   
 }
 
 function getRandomID() {
