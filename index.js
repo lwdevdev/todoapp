@@ -9,9 +9,10 @@ const session = require('express-session');
 const SQLiteStore = require('connect-sqlite3')(session);
 const db = require('./db');
 const dummyData = require('./dummyData');
+require('dotenv').config()
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT;
 
 dummyData();
 
@@ -23,7 +24,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.static('public'));
 
 app.use(session({
-  secret: 'keyboard cat',
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   store: new SQLiteStore({ db: 'sessions.db', dir: './var/db' })
