@@ -1,27 +1,28 @@
-var todoInput = document.querySelector('#todo-input');
-var todoList = document.querySelector('#todo-list');
-var clearCompleted = document.querySelector('#todo-clearCompleted');
-var itemsLeft = document.querySelector('#todo-itemsLeft');
-var allLink = document.querySelector('#link_all');
-var activeLink = document.querySelector('#link_active');
-var completedLink = document.querySelector('#link_completed');
-// --delete this-- var todos = JSON.parse(sessionStorage.getItem('data')) || [];
-var todos = [];
+const todoInput = document.querySelector('#todo-input');
+const todoList = document.querySelector('#todo-list');
+const clearCompleted = document.querySelector('#todo-clearCompleted');
+const itemsLeft = document.querySelector('#todo-itemsLeft');
+const allLink = document.querySelector('#link_all');
+const activeLink = document.querySelector('#link_active');
+const completedLink = document.querySelector('#link_completed');
+var todos = await getTodos() || [];
 
 // dom things
 //
 todoInput.addEventListener('keypress', createTodo); 
 todoList.addEventListener('click', destroyTodo);
-//clearCompleted.addEventListener('click', clearTodos);
-//todoList.addEventListener('click', toggleComplete);
+clearCompleted.addEventListener('click', clearTodos);
+todoList.addEventListener('click', toggleComplete);
 
-window.addEventListener('load', () => render(window.location.hash));
 window.addEventListener('hashchange', () => render(window.location.hash));
+render(window.location.hash);
 
 async function render(path) {
+    todos = await getTodos();
+
     // get todos
     //
-    var renderedTodos = await getTodos();
+    var renderedTodos = todos;
 
     // clear view
     //
@@ -63,7 +64,7 @@ async function render(path) {
             input.checked = true;            
         }
         label.classList.add('todo-label');
-        label.append(todo.text);
+        label.innerHTML = todo.text;
         span.classList.add('todo-delete');
         
         div.append(input, label, span);
@@ -96,21 +97,23 @@ async function createTodo() {
     }
 }
 
-function toggleComplete() {
+async function toggleComplete() {
     if (event.target.tagName == 'INPUT') {
-        for (let todo of todos) {
-            if (todo.id == event.target.parentNode.dataset.id) {
-                todo.completed = !todo.completed;
-            }
-        }
+      const tempTodo = todos.find(todo => todo.id == event.target.parentNode.dataset.id);
+      tempTodo.completed = !tempTodo.completed;
+
+      try {
+        const response = await axios.put(`api/todos/${tempTodo.id}`, tempTodo);
         render(window.location.hash);
-        save();
+      } catch (error) {
+        console.error(error);
+      }
     }
 }
 
 async function destroyTodo() {
     if (event.target.classList.contains('todo-delete')) {
-        var id = event.target.parentNode.dataset.id;
+        const id = event.target.parentNode.dataset.id;
 
         try {
             const response = await axios.delete(`api/todos/${id}`);
@@ -122,11 +125,13 @@ async function destroyTodo() {
 }
 
 function clearTodos() {
+  /*
     todos = todos.filter(function(todo) {
         return !todo.completed;
     });
     render(window.location.hash);
     save();
+    */
 }
 
 function getRandomID() {
