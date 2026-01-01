@@ -3,12 +3,11 @@ const nunjucks = require('nunjucks');
 const path = require('path');
 const loginRouter = require('./controllers/login');
 const todosRouter = require('./controllers/todos');
+const indexRouter = require('./controllers/index');
 const passport = require('passport');
 const session = require('express-session');
 const SQLiteStore = require('connect-sqlite3')(session);
 const db = require('./db');
-const User = require('./models/user');
-const Todo = require('./models/todo');
 const dummyData = require('./dummyData');
 
 const app = express();
@@ -31,18 +30,7 @@ app.use(session({
 }));
 app.use(passport.authenticate('session'));
 
-app.get('/', async (req, res) => { 
-  if (req.user) {
-    const user = await User.findOne({ 
-      where: { username: req.user.username },
-      include: Todo
-    });
-    res.render('home', { user: user });
-  }
-  else {
-    res.render('index'); 
-  }
-});
+app.use('/', indexRouter);
 app.use('/', loginRouter);
 app.use('/api/todos', todosRouter);
 
