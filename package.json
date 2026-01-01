@@ -5,9 +5,9 @@
   "license": "ISC",
   "author": "",
   "type": "commonjs",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
-    "start": "nodemon index.js -e js,css,html"
+    "start": "nodemon app.js -e js,css,html"
   },
   "dependencies": {
     "connect-sqlite3": "^0.9.16",
