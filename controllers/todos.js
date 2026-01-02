@@ -16,14 +16,13 @@ todosRouter.get('/', async (req, res) => {
 
 todosRouter.post('/', async (req, res) => {
   if (!req.user) return res.status(400).json({ error: 'Invalid request' });
-
-  const todo = {
-    text: req.body.text,
-    UserId: req.user.id
-  };
   
   try {
-  	await Todo.create(todo);
+  	await Todo.create({
+      text: req.body.text,
+      UserId: req.user.id
+    });
+
   	res.status(201).end();
   } catch(e) {
   	console.error(e);
@@ -47,18 +46,6 @@ todosRouter.put('/:id', async (req, res) => {
 
 });
 
-todosRouter.delete('/:id', async (req, res) => {
-  if (!req.user) return res.status(400).json({ error: 'Invalid request' });
- 
-  try {
-		await Todo.destroy({ where: { id: req.params.id } });
-  	res.status(200).end();
-  } catch(e) {
-  	console.error(e);
-  	res.status(500).end();
-  }
-});
-
 todosRouter.delete('/', async (req, res) => {
   if (!req.user) return res.status(400).json({ error: 'Invalid request' });
   
@@ -69,6 +56,18 @@ todosRouter.delete('/', async (req, res) => {
     console.error(e);
     res.status(500).end();
   }  
+});
+
+todosRouter.delete('/:id', async (req, res) => {
+  if (!req.user) return res.status(400).json({ error: 'Invalid request' });
+ 
+  try {
+		await Todo.destroy({ where: { id: req.params.id } });
+  	res.status(200).end();
+  } catch(e) {
+  	console.error(e);
+  	res.status(500).end();
+  }
 });
 
 module.exports = todosRouter;

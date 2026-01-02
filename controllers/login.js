@@ -4,6 +4,7 @@ const LocalStrategy = require('passport-local');
 const crypto = require('crypto');
 const User = require('../models/user');
 const Todo = require('../models/todo');
+const db = require('../db');
 
 const router = express.Router();
 
@@ -54,8 +55,25 @@ router.get('/signup', function(req, res, next) {
   res.render('signup');
 });
 
-router.post('/signup', function(req, res, next) {
+router.post('/signup', async function(req, res, next) {
   const salt = crypto.randomBytes(16);
+
+  const newUser = await User.create({ 
+    username: req.body.username, 
+    hashed_password: crypto.pbkdf2Sync(req.body.password, salt, 310000, 32, 'sha256'),
+    salt: salt
+  });
+
+  const user = { id: newUser.id, username: newUser.username };
+
+  req.login(newUser, (err) => {
+    if (err) { return next(err); }
+
+    res.redirect('/');
+  });
+  
+  
+  /*
   crypto.pbkdf2(req.body.password, salt, 310000, 32, 'sha256', function(err, hashedPassword) {
     if (err) { return next(err); }
     db.run('INSERT INTO users (username, hashed_password, salt) VALUES (?, ?, ?)', [
@@ -74,6 +92,8 @@ router.post('/signup', function(req, res, next) {
       });
     });
   });
+  */
+  
 });
 
 module.exports = router;
