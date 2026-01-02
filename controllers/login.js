@@ -64,35 +64,11 @@ router.post('/signup', async function(req, res, next) {
     salt: salt
   });
 
-  const user = { id: newUser.id, username: newUser.username };
-
   req.login(newUser, (err) => {
     if (err) { return next(err); }
 
     res.redirect('/');
   });
-  
-  
-  /*
-  crypto.pbkdf2(req.body.password, salt, 310000, 32, 'sha256', function(err, hashedPassword) {
-    if (err) { return next(err); }
-    db.run('INSERT INTO users (username, hashed_password, salt) VALUES (?, ?, ?)', [
-      req.body.username,
-      hashedPassword,
-      salt
-    ], function(err) {
-      if (err) { return next(err); }
-      var user = {
-        id: this.lastID,
-        username: req.body.username
-      };
-      req.login(user, function(err) {
-        if (err) { return next(err); }
-        res.redirect('/');
-      });
-    });
-  });
-  */
   
 });
 
