@@ -8,6 +8,7 @@ const passport = require('passport');
 const session = require('express-session');
 const SQLiteStore = require('connect-sqlite3')(session);
 const db = require('./db');
+
 require('./utils/dummyData')();
 require('dotenv').config()
 
