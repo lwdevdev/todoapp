@@ -7,7 +7,8 @@
   "type": "commonjs",
   "main": "app.js",
   "scripts": {
-    "start": "nodemon app.js -e js,css,html"
+    "dev": "nodemon app.js -e js,css,html",
+    "start": "node app.js"
   },
   "dependencies": {
     "connect-sqlite3": "^0.9.16",
